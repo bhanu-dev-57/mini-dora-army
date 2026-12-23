@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mini-Dora Army — a simple team task and gadget health dashboard.">
+  <title>Mini-Dora Army | Mission Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mini-Dora Army home"><span class="brand-icon">✦</span> MINI-DORA <b>ARMY</b></a>
+    <nav><a href="#dashboard">Dashboard</a><a href="#missions">Missions</a><a href="#team">Team</a></nav>
+    <span class="status"><i></i> SYSTEM ONLINE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ YOUR CREW. YOUR MISSION.</p>
+        <h1>Small helpers.<br><span>Big missions.</span></h1>
+        <p class="intro">Bring your Mini-Dora team together, track the mission, and keep every gadget working smoothly.</p>
+        <a class="primary-btn" href="#missions">Explore missions <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Mini robot illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+        <div class="bot">
+          <div class="antenna"></div><div class="bot-head"><span class="eye"></span><span class="eye"></span><span class="cheek"></span></div>
+          <div class="bot-body"><span class="badge">MD</span></div>
+          <div class="bot-arm left"></div><div class="bot-arm right"></div>
+          <div class="bot-foot left-foot"></div><div class="bot-foot right-foot"></div>
+        </div>
+        <div class="float-card"><span>⚡</span><div><b>Mission ready</b><small>All systems go</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats" id="dashboard" aria-label="Mission overview">
+      <article class="stat-card"><span class="stat-icon purple">◎</span><div><small>ACTIVE MISSIONS</small><strong id="activeCount">03</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">✦</span><div><small>TEAM MEMBERS</small><strong>04</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><small>GADGET STATUS</small><strong class="healthy">Healthy</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">◷</span><div><small>MISSION PROGRESS</small><strong id="progressText">67%</strong></div></article>
+    </section>
+
+    <section class="section" id="missions">
+      <div class="section-heading"><div><p class="eyebrow">LET'S GET IT DONE</p><h2>Mission board</h2></div><button class="outline-btn" id="resetBtn" type="button">↻ Reset board</button></div>
+      <div class="mission-layout">
+        <div class="mission-list">
+          <article class="mission completed"><span class="mission-check">✓</span><div><small>MISSION 01</small><h3>Build the base camp</h3><p>Set up the project workspace and team roles.</p></div><span class="pill done">Completed</span></article>
+          <article class="mission completed"><span class="mission-check">✓</span><div><small>MISSION 02</small><h3>Check the gadgets</h3><p>Review the tools and test the main features.</p></div><span class="pill done">Completed</span></article>
+          <article class="mission" id="missionThree"><button class="mission-check task-toggle" id="completeTask" type="button" aria-label="Mark final mission complete">○</button><div><small>MISSION 03</small><h3>Launch the team</h3><p>Finish the final review and launch the mission.</p></div><span class="pill pending" id="taskStatus">In progress</span></article>
+        </div>
+        <aside class="progress-card"><div class="progress-top"><span>MISSION PROGRESS</span><b id="progressNumber">67%</b></div><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div><p id="progressMessage">You're nearly there. Complete the final mission!</p><div class="mini-avatars"><span>R</span><span>A</span><span>K</span><span>S</span><label>4 members working together</label></div></aside>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="section-heading"><div><p class="eyebrow">ONE TEAM, MANY TALENTS</p><h2>Meet the mini crew</h2></div></div>
+      <div class="team-grid">
+        <article class="team-card"><div class="avatar violet">✧</div><h3>Frontend Agent</h3><p>Designs the interface and makes the experience easy to use.</p><span>DESIGN & UI</span></article>
+        <article class="team-card"><div class="avatar peach">⌕</div><h3>Testing Agent</h3><p>Checks features, finds bugs, and verifies the fixes.</p><span>QUALITY CHECK</span></article>
+        <article class="team-card"><div class="avatar mint">▤</div><h3>Documentation Agent</h3><p>Explains the project and keeps the instructions clear.</p><span>PROJECT GUIDE</span></article>
+        <article class="team-card"><div class="avatar blue">✦</div><h3>Team Commander</h3><p>Coordinates the crew and reviews the final mission.</p><span>TEAM LEAD</span></article>
+      </div>
+    </section>
+
+    <section class="bug-box">
+      <div><p class="eyebrow">BUILT-IN FUNCTIONALITY CHECK</p><h2>Test the reset gadget</h2><p>Mark the final mission complete, then use Reset board to return the mission tracker to its starting state.</p></div>
+      <div class="test-panel"><label for="demoNote">Mission note</label><input id="demoNote" type="text" placeholder="Write a quick mission note..."><button id="clearNote" class="outline-btn" type="button">Clear note</button><p id="testFeedback" role="status">The clear button is ready to test.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">✦</span> MINI-DORA <b>ARMY</b></a><p>Made for curious minds and big missions. © <span id="year"></span></p><a href="#dashboard">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
